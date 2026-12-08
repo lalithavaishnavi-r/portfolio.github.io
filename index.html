@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lalitha Vaishnavi R | Counselling Psychology Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Lalitha Vaishnavi R — M.Sc. Counselling Psychology graduate focused on child & adolescent wellbeing, student support, psychological research, and empathetic communication."
+  />
+
+  <!-- Google Fonts: Fraunces (warm editorial serif) & Plus Jakarta Sans (clean humanist sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME
+       ========================================================================== */
+    :root {
+      --bg-cream: #FAF7F2;
+      --bg-warm: #F3EDE3;
+      --bg-card: #FFFFFF;
+      --bg-sage-tint: #EDF2EE;
+      --bg-clay-tint: #F8EFEA;
+
+      --ink-primary: #1D2622;
+      --ink-secondary: #48544E;
+      --ink-muted: #6C7872;
+
+      --sage: #385A4B;
+      --sage-deep: #264035;
+      --sage-soft: #6D8E7E;
+      --clay: #C07453;
+      --clay-soft: #DF9E82;
+      --gold-warm: #C9A25D;
+
+      --border-soft: rgba(29, 38, 34, 0.09);
+      --border-sage: rgba(56, 90, 75, 0.22);
+
+      --shadow-sm: 0 4px 16px rgba(29, 38, 34, 0.04);
+      --shadow-md: 0 12px 32px rgba(29, 38, 34, 0.07);
+      --shadow-lg: 0 24px 56px rgba(29, 38, 34, 0.10);
+
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --radius-pill: 999px;
+
+      --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1160px;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-cream);
+      color: var(--ink-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle organic grain/atmosphere background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(109, 142, 126, 0.11) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(192, 116, 83, 0.09) 0%, transparent 38%),
+        radial-gradient(circle at 75% 82%, rgba(201, 162, 93, 0.08) 0%, transparent 44%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img, svg {
+      display: block;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--sage);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    .section {
+      padding-block: 88px;
+      position: relative;
+    }
+
+    .section-header {
+      max-width: 660px;
+      margin-bottom: 48px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1.5px;
+      background: var(--clay);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      margin-bottom: 14px;
+    }
+
+    .section-subtitle {
+      font-size: 1.04rem;
+      color: var(--ink-secondary);
+      line-height: 1.7;
+    }
+
+    /* Scroll progress bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sage), var(--clay));
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* ==========================================================================
+       3. NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      padding-block: 14px;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+    }
+
+    .site-header.scrolled {
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 var(--border-soft);
+      padding-block: 10px;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: #FAF7F2;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 12px rgba(56, 90, 75, 0.22);
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .brand:hover .brand-mark {
+      transform: scale(1.06) rotate(-3deg);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--ink-primary);
+    }
+
+    .brand-role {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--sage-deep);
+      background-color: var(--bg-sage-tint);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--sage);
+      color: #FAF7F2;
+      box-shadow: 0 8px 20px rgba(56, 90, 75, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--sage-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(38, 64, 53, 0.28);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-sage);
+      background: var(--bg-sage-tint);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      place-items: center;
+      color: var(--ink-primary);
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding-block: 56px 88px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-bottom: 24px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4E8C6F;
+      box-shadow: 0 0 0 4px rgba(78, 140, 111, 0.18);
+      animation: gentlePulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.18); opacity: 0.78; }
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.45rem, 5vw, 3.85rem);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+      margin-bottom: 20px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--sage);
+      font-weight: 400;
+    }
+
+    .hero-lead {
+      font-size: 1.1rem;
+      color: var(--ink-secondary);
+      max-width: 590px;
+      margin-bottom: 30px;
+      line-height: 1.75;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .meta-value {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    /* Hero Sanctuary Visual Card */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .sanctuary-card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background: linear-gradient(155deg, #FFFFFF 0%, #F4EFE6 100%);
+      border: 1px solid rgba(56, 90, 75, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .sanctuary-card::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(109, 142, 126, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .monogram-orbit {
+      position: relative;
+      width: 168px;
+      height: 168px;
+      margin: 8px auto 24px;
+      display: grid;
+      place-items: center;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(56, 90, 75, 0.25);
+      animation: slowSpin 28s linear infinite;
+    }
+
+    .orbit-ring-inner {
+      position: absolute;
+      inset: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(109, 142, 126, 0.2), rgba(192, 116, 83, 0.12));
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    .monogram-core {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: #FAF7F2;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(56, 90, 75, 0.26);
+      z-index: 2;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .sanctuary-title {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .sanctuary-sub {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+    }
+
+    .focus-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .focus-pill {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-sage-tint);
+      color: var(--sage-deep);
+    }
+
+    /* Interactive Mindful Breathing Widget inside Sanctuary Card */
+    .breath-widget {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .breath-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .breath-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--clay);
+      font-weight: 700;
+    }
+
+    .breath-cue {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .breath-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-clay-tint);
+      color: #964E31;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .breath-btn:hover {
+      background: #F1DCD1;
+      transform: translateY(-1px);
+    }
+
+    .breath-widget.active .orbit-pulse-dot {
+      animation: breathScale 8s ease-in-out infinite;
+    }
+
+    .sanctuary-card.breathing .orbit-ring-inner {
+      animation: breathScale 8s ease-in-out infinite;
+    }
+
+    @keyframes breathScale {
+      0%, 100% { transform: scale(0.92); opacity: 0.65; }
+      50% { transform: scale(1.16); opacity: 1; }
+    }
+
+    /* ==========================================================================
+       5. ABOUT & PRACTICE PILLARS
+       ========================================================================== */
+    .about-section {
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .summary-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-quote {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      line-height: 1.5;
+      color: var(--sage-deep);
+      margin-bottom: 20px;
+      padding-left: 18px;
+      border-left: 3px solid var(--clay);
+    }
+
+    .summary-body {
+      color: var(--ink-secondary);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+      line-height: 1.75;
+    }
+
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .lang-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      font-size: 0.88rem;
+    }
+
+    .lang-chip strong {
+      color: var(--ink-primary);
+    }
+
+    .lang-chip span {
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-sage);
+    }
+
+    .pillar-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--bg-sage-tint);
+      color: var(--sage);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .pillar-card:nth-child(even) .pillar-icon {
+      background: var(--bg-clay-tint);
+      color: var(--clay);
+    }
+
+    .pillar-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--ink-primary);
+    }
+
+    .pillar-desc {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       6. EXPERIENCE & EDUCATION TIMELINE
+       ========================================================================== */
+    .journey-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+      color: var(--ink-primary);
+    }
+
+    .panel-heading-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-sage-tint);
+      color: var(--sage);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+      border-left: 2px solid rgba(56, 90, 75, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -31px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--sage);
+      border: 3px solid var(--bg-card);
+      box-shadow: 0 0 0 2px rgba(56, 90, 75, 0.25);
+    }
+
+    .timeline-period {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--clay);
+      background: var(--bg-clay-tint);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 8px;
+    }
+
+    .timeline-role {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      margin-bottom: 2px;
+    }
+
+    .timeline-org {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--sage);
+      margin-bottom: 12px;
+    }
+
+    .timeline-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .timeline-bullets li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.93rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .timeline-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage-soft);
+    }
+
+    .cert-box {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .cert-heading {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ink-muted);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .cert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+    }
+
+    .cert-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.4;
+    }
+
+    .cert-issuer {
+      flex-shrink: 0;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--sage-deep);
+      background: var(--bg-sage-tint);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* ==========================================================================
+       7. ACADEMIC PROJECTS & RESEARCH
+       ========================================================================== */
+    .research-section {
+      background: linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-warm) 100%);
+    }
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .research-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease, border-color 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .research-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--sage), var(--clay));
+      opacity: 0.85;
+    }
+
+    .research-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-sage);
+    }
+
+    .research-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .research-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-sage-tint);
+      color: var(--sage-deep);
+    }
+
+    .research-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--ink-primary);
+      margin-bottom: 16px;
+    }
+
+    .research-points {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .research-points li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .research-points li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--clay);
+      font-weight: 700;
+    }
+
+    .research-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .research-scope {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       8. CORE COMPETENCIES (FILTERABLE MATRIX)
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--sage);
+      color: var(--sage-deep);
+    }
+
+    .filter-btn.active {
+      background: var(--sage);
+      color: #FAF7F2;
+      border-color: var(--sage);
+      box-shadow: 0 6px 16px rgba(56, 90, 75, 0.2);
+    }
+
+    .competency-groups {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .competency-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .competency-card.hidden {
+      display: none;
+    }
+
+    .competency-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .competency-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .competency-count {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--sage);
+      background: var(--bg-sage-tint);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      font-size: 0.85rem;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      color: var(--ink-secondary);
+      font-weight: 500;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .skill-tag:hover {
+      background: var(--bg-sage-tint);
+      color: var(--sage-deep);
+      border-color: var(--border-sage);
+    }
+
+    /* ==========================================================================
+       9. CONTACT & CONNECT
+       ========================================================================== */
+    .contact-section {
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.25s var(--ease-out), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateX(4px);
+      border-color: var(--border-sage);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-sage-tint);
+      color: var(--sage);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .contact-value {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--bg-sage-tint);
+      color: var(--sage-deep);
+    }
+
+    .inquiry-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .inquiry-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .inquiry-sub {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      margin-bottom: 22px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--ink-primary);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--sage);
+      background: #FFFFFF;
+    }
+
+    textarea.form-control {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    /* ==========================================================================
+       10. FOOTER, MODAL & TOAST
+       ========================================================================== */
+    .site-footer {
+      padding-block: 32px;
+      background: var(--bg-cream);
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .back-to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--sage);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(29, 38, 34, 0.45);
+      backdrop-filter: blur(5px);
+      z-index: 1200;
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-dialog {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      max-width: 620px;
+      width: 100%;
+      padding: 34px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: modalIn 0.28s var(--ease-out);
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-cream);
+      color: var(--ink-primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    .modal-close:hover {
+      background: var(--bg-clay-tint);
+      color: var(--clay);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink-primary);
+      color: #FAF7F2;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      z-index: 1300;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       11. RESPONSIVE & PRINT STYLES
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-grid,
+      .journey-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .sanctuary-card {
+        max-width: 440px;
+      }
+
+      .research-grid,
+      .competency-groups {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        padding-block: 64px;
+      }
+
+      .nav-links,
+      .nav-actions .btn-secondary {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: grid;
+      }
+
+      .nav-links.mobile-open {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        position: absolute;
+        top: 100%;
+        left: 16px;
+        right: 16px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-md);
+        padding: 12px;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .pillars-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media print {
+      .site-header,
+      .scroll-progress,
+      .hero-cta,
+      .breath-widget,
+      .filter-bar,
+      .inquiry-card,
+      .copy-btn,
+      .research-footer,
+      .site-footer {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF;
+        color: #000000;
+      }
+      .section {
+        padding-block: 20px;
+      }
+      .panel-card,
+      .research-card,
+      .competency-card,
+      .summary-card {
+        box-shadow: none;
+        border: 1px solid #DDDDDD;
+        break-inside: avoid;
+      }
+      .competency-card.hidden {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       HEADER / NAVIGATION
+       ======================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Lalitha Vaishnavi R Home">
+        <span class="brand-mark">LV</span>
+        <span class="brand-text">
+          <span class="brand-name">Lalitha Vaishnavi R</span>
+          <span class="brand-role">Counselling Psychology</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#journey" class="nav-link">Experience &amp; Education</a></li>
+          <li><a href="#research" class="nav-link">Research</a></li>
+          <li><a href="#competencies" class="nav-link">Competencies</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="printBtn" title="Print or Save as PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Print CV
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm">Connect</a>
+        <button
+          type="button"
+          class="mobile-toggle"
+          id="mobileToggle"
+          aria-expanded="false"
+          aria-controls="navLinks"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>M.Sc. Counselling Psychology • Chennai, Tamil Nadu</span>
+          </div>
+
+          <h1 class="hero-title">
+            Supporting young minds with <em>empathy</em>, ethical care &amp; evidence.
+          </h1>
+
+          <p class="hero-lead">
+            I am <strong>Lalitha Vaishnavi R</strong>, a Counselling Psychology postgraduate dedicated to nurturing children’s and adolescents’ emotional, social, behavioural, and academic development through a compassionate, student-centred approach.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">
+              Get in Touch
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#research" class="btn btn-secondary">Explore Research</a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span class="meta-label">Current Role</span>
+              <span class="meta-value">Management Trainee, KCIC</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Qualification</span>
+              <span class="meta-value">M.Sc. Counselling Psychology</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Languages</span>
+              <span class="meta-value">Tamil &amp; English</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-visual reveal" aria-label="Profile Highlight Card">
+          <div class="sanctuary-card" id="sanctuaryCard">
+            <div class="monogram-orbit">
+              <div class="orbit-ring" aria-hidden="true"></div>
+              <div class="orbit-ring-inner" aria-hidden="true"></div>
+              <div class="monogram-core">LV</div>
+            </div>
+
+            <h2 class="sanctuary-title">Lalitha Vaishnavi R</h2>
+            <p class="sanctuary-sub">Student Wellbeing &amp; Adolescent Support</p>
+
+            <div class="focus-pills">
+              <span class="focus-pill">Active Listening</span>
+              <span class="focus-pill">SEL &amp; Resilience</span>
+              <span class="focus-pill">Ethical Practice</span>
+              <span class="focus-pill">SPSS &amp; Research</span>
+            </div>
+
+            <div class="breath-widget" id="breathWidget">
+              <div class="breath-info">
+                <span class="breath-label">Grounding Pause</span>
+                <span class="breath-cue" id="breathCue">4-4 Calm Breathing</span>
+              </div>
+              <button type="button" class="breath-btn" id="breathToggle">Start</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABOUT & PRACTICE PILLARS
+         ====================================================================== -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Professional Summary</span>
+          <h2 class="section-title">A compassionate, student-centred foundation.</h2>
+          <p class="section-subtitle">
+            Bridging counselling principles, psychological research, and collaborative stakeholder communication to foster safe and supportive educational environments.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="summary-card reveal">
+            <blockquote class="summary-quote">
+              “Supporting children and adolescents begins with genuine presence, respect for individual differences, and an unwavering commitment to ethical care.”
+            </blockquote>
+            <p class="summary-body">
+              As an M.Sc. Counselling Psychology graduate, I bring an academic foundation in counselling principles, psychological assessment, human behaviour, and research methodology. My focus lies in supporting children’s and adolescents’ emotional, social, behavioural, and academic growth through empathetic communication, active listening, structured documentation, and thoughtful stakeholder coordination.
+            </p>
+            <p class="summary-body" style="margin-bottom: 0;">
+              With an understanding of confidentiality, ethical practice, and working knowledge of SPSS and Microsoft Office, I aim to contribute meaningfully to student wellbeing and supportive school communities.
+            </p>
+
+            <div class="lang-bar">
+              <div class="lang-chip">
+                <strong>Tamil</strong>
+                <span>Native</span>
+              </div>
+              <div class="lang-chip">
+                <strong>English</strong>
+                <span>Professional Working Proficiency</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pillars-grid reveal">
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </div>
+              <h3 class="pillar-title">Empathetic Rapport</h3>
+              <p class="pillar-desc">Active listening and non-judgmental communication to help learners feel heard and safe.</p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <h3 class="pillar-title">Ethics &amp; Confidentiality</h3>
+              <p class="pillar-desc">Responsible handling of student records, privacy boundaries, and ethical standards.</p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <h3 class="pillar-title">Stakeholder Alignment</h3>
+              <p class="pillar-desc">Clear collaboration with students, prospective learners, parents, and internal teams.</p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </div>
+              <h3 class="pillar-title">Research &amp; SPSS</h3>
+              <p class="pillar-desc">Applying psychological assessment concepts, research methodology, and SPSS analysis.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         EXPERIENCE, EDUCATION & CERTIFICATIONS
+         ====================================================================== -->
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Background</span>
+          <h2 class="section-title">Experience, Education &amp; Credentials</h2>
+          <p class="section-subtitle">
+            Academic training in psychology paired with hands-on student engagement, documentation, and educational coordination.
+          </p>
+        </div>
+
+        <div class="journey-grid">
+          <!-- Professional Experience -->
+          <div class="panel-card reveal">
+            <h3 class="panel-heading">
+              <span class="panel-heading-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+              </span>
+              Professional Experience
+            </h3>
+
+            <div class="timeline">
+              <article class="timeline-item">
+                <span class="timeline-period">Aug 2026 – Present</span>
+                <h4 class="timeline-role">Management Trainee</h4>
+                <p class="timeline-org">King’s Cornerstone International College (KCIC)</p>
+                <ul class="timeline-bullets">
+                  <li>Coordinate with students, prospective learners and internal stakeholders using professional, empathetic communication.</li>
+                  <li>Support student engagement through enquiry handling, follow-ups and course-related communication.</li>
+                  <li>Maintain accurate records and documentation, handle stakeholder information responsibly and collaborate with teams to address enquiries.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <!-- Education & Certifications -->
+          <div class="panel-card reveal">
+            <h3 class="panel-heading">
+              <span class="panel-heading-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </span>
+              Education
+            </h3>
+
+            <div class="timeline">
+              <article class="timeline-item">
+                <span class="timeline-period">Graduated 2026</span>
+                <h4 class="timeline-role">M.Sc. – Counselling Psychology</h4>
+                <p class="timeline-org">Chettinad Academy of Research and Education</p>
+              </article>
+
+              <article class="timeline-item">
+                <span class="timeline-period">Graduated 2024</span>
+                <h4 class="timeline-role">B.Sc. – Psychology</h4>
+                <p class="timeline-org">Shri Shankarlal Sundarbai Shasun Jain College for Women</p>
+              </article>
+            </div>
+
+            <div class="cert-box">
+              <h4 class="cert-heading">Certifications</h4>
+              <div class="cert-list">
+                <div class="cert-item">
+                  <span class="cert-name">Research Ethics and Plagiarism</span>
+                  <span class="cert-issuer">SWAYAM</span>
+                </div>
+                <div class="cert-item">
+                  <span class="cert-name">Prompt Engineering for Generative AI: Build Better AI Prompts</span>
+                  <span class="cert-issuer">Coursera</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ACADEMIC PROJECTS & RESEARCH
+         ====================================================================== -->
+    <section class="section research-section" id="research">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Academic Projects &amp; Research</span>
+          <h2 class="section-title">Understanding Adolescent &amp; Student Wellbeing</h2>
+          <p class="section-subtitle">
+            Academic explorations examining psychosocial resilience, emotional support systems, and the relationship between academic stress and student adjustment.
+          </p>
+        </div>
+
+        <div class="research-grid">
+          <article class="research-card reveal">
+            <div>
+              <div class="research-tag-row">
+                <span class="research-tag">Adolescent Psychology</span>
+                <span class="research-tag">Emotional Resilience</span>
+                <span class="research-tag">Early Identification</span>
+              </div>
+              <h3 class="research-title">Adolescent Mental Health and Emotional Wellbeing</h3>
+              <ul class="research-points">
+                <li>Explored adolescent concerns including stress, anxiety, peer relationships and self-esteem; reviewed the roles of family, school environment and supportive communication in psychological wellbeing.</li>
+                <li>Examined emotional support, early identification of psychosocial concerns, coping strategies and emotional resilience.</li>
+              </ul>
+            </div>
+            <div class="research-footer">
+              <span class="research-scope">Focus: Family &amp; School Support Systems</span>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm research-detail-btn"
+                data-project="adolescent"
+              >
+                View Key Themes
+              </button>
+            </div>
+          </article>
+
+          <article class="research-card reveal">
+            <div>
+              <div class="research-tag-row">
+                <span class="research-tag">Academic Stress</span>
+                <span class="research-tag">Student Adjustment</span>
+                <span class="research-tag">Coping &amp; Motivation</span>
+              </div>
+              <h3 class="research-title">Psychological Wellbeing and Academic Stress Among Students</h3>
+              <ul class="research-points">
+                <li>Explored links between academic pressure, stress, emotional wellbeing and student performance, including factors influencing coping, motivation and academic adjustment.</li>
+                <li>Applied psychological research concepts to student experiences and student-centred support in educational settings.</li>
+              </ul>
+            </div>
+            <div class="research-footer">
+              <span class="research-scope">Focus: Educational Wellbeing &amp; Coping</span>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm research-detail-btn"
+                data-project="academic"
+              >
+                View Key Themes
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CORE COMPETENCIES
+         ====================================================================== -->
+    <section class="section" id="competencies">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Capabilities</span>
+          <h2 class="section-title">Core Competencies</h2>
+          <p class="section-subtitle">
+            Filter across clinical, school-support, professional, and technical domains.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter competencies by category">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Domains</button>
+          <button type="button" class="filter-btn" data-filter="counselling" role="tab" aria-selected="false">Counselling &amp; Psychology</button>
+          <button type="button" class="filter-btn" data-filter="school" role="tab" aria-selected="false">School &amp; Student Support</button>
+          <button type="button" class="filter-btn" data-filter="professional" role="tab" aria-selected="false">Professional</button>
+          <button type="button" class="filter-btn" data-filter="technical" role="tab" aria-selected="false">Technical</button>
+        </div>
+
+        <div class="competency-groups">
+          <article class="competency-card reveal" data-category="counselling">
+            <div class="competency-head">
+              <h3 class="competency-title">Counselling &amp; Psychology</h3>
+              <span class="competency-count">9 Skills</span>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">Counselling Principles</span>
+              <span class="skill-tag">Active Listening</span>
+              <span class="skill-tag">Empathetic Communication</span>
+              <span class="skill-tag">Human Behaviour</span>
+              <span class="skill-tag">Rapport Building</span>
+              <span class="skill-tag">Psychological Wellbeing</span>
+              <span class="skill-tag">Individual Differences</span>
+              <span class="skill-tag">Basic Psychological Assessment Knowledge</span>
+              <span class="skill-tag">Ethics and Confidentiality</span>
+            </div>
+          </article>
+
+          <article class="competency-card reveal" data-category="school">
+            <div class="competency-head">
+              <h3 class="competency-title">School &amp; Student Support</h3>
+              <span class="competency-count">8 Skills</span>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">Student Wellbeing</span>
+              <span class="skill-tag">Child Development Concepts</span>
+              <span class="skill-tag">Adolescent Psychology</span>
+              <span class="skill-tag">Social-Emotional Learning (SEL)</span>
+              <span class="skill-tag">Academic Stress Awareness</span>
+              <span class="skill-tag">Behavioural Observation</span>
+              <span class="skill-tag">Student Engagement</span>
+              <span class="skill-tag">Parent-Teacher Communication</span>
+            </div>
+          </article>
+
+          <article class="competency-card reveal" data-category="professional">
+            <div class="competency-head">
+              <h3 class="competency-title">Professional</h3>
+              <span class="competency-count">6 Skills</span>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">Interpersonal Communication</span>
+              <span class="skill-tag">Stakeholder Coordination</span>
+              <span class="skill-tag">Documentation</span>
+              <span class="skill-tag">Research and Analysis</span>
+              <span class="skill-tag">Team Collaboration</span>
+              <span class="skill-tag">SPSS</span>
+            </div>
+          </article>
+
+          <article class="competency-card reveal" data-category="technical">
+            <div class="competency-head">
+              <h3 class="competency-title">Technical</h3>
+              <span class="competency-count">3 Suites</span>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">Microsoft Word, Excel and PowerPoint</span>
+              <span class="skill-tag">Microsoft 365</span>
+              <span class="skill-tag">Google Workspace</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CONTACT & CONNECT
+         ====================================================================== -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Get in Touch</span>
+          <h2 class="section-title">Let’s Connect</h2>
+          <p class="section-subtitle">
+            Open to opportunities in school counselling, student wellbeing initiatives, and educational support environments.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-cards reveal">
+            <div class="contact-card">
+              <div class="contact-left">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <div class="contact-label">Email</div>
+                  <a href="mailto:lalithavaishnavi.r@gmail.com" class="contact-value">lalithavaishnavi.r@gmail.com</a>
+                </div>
+              </div>
+              <button type="button" class="copy-btn" data-copy="lalithavaishnavi.r@gmail.com">Copy</button>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-left">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="contact-label">Phone</div>
+                  <a href="tel:7339542021" class="contact-value">7339542021</a>
+                </div>
+              </div>
+              <button type="button" class="copy-btn" data-copy="7339542021">Copy</button>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-left">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <div class="contact-label">LinkedIn</div>
+                  <a
+                    href="https://www.linkedin.com/in/lalitha-vaishnavi-r/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-value"
+                  >
+                    linkedin.com/in/lalitha-vaishnavi-r/
+                  </a>
+                </div>
+              </div>
+              <a
+                href="https://www.linkedin.com/in/lalitha-vaishnavi-r/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="copy-btn"
+              >
+                Visit
+              </a>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-left">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <div class="contact-label">Location</div>
+                  <span class="contact-value">Chennai, Tamil Nadu</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="inquiry-card reveal" id="inquiryForm">
+            <h3 class="inquiry-title">Send a Direct Message</h3>
+            <p class="inquiry-sub">Compose an email inquiry directly from your default mail client.</p>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="senderName">Your Name</label>
+                <input type="text" id="senderName" class="form-control" placeholder="e.g., Principal / HR Coordinator" required />
+              </div>
+              <div class="form-group">
+                <label for="senderOrg">Institution / Organization</label>
+                <input type="text" id="senderOrg" class="form-control" placeholder="School or organization name" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="inquirySubject">Topic</label>
+              <input type="text" id="inquirySubject" class="form-control" placeholder="e.g., School Counsellor Opportunity / Collaboration" required />
+            </div>
+
+            <div class="form-group">
+              <label for="inquiryMessage">Message</label>
+              <textarea id="inquiryMessage" class="form-control" placeholder="Share a brief note about the role or inquiry..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              Compose Email
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="yearSpan"></span> Lalitha Vaishnavi R • Counselling Psychology Portfolio</span>
+      <a href="#top" class="back-to-top">
+        Back to top
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       RESEARCH DETAIL MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="researchModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">×</button>
+      <span class="eyebrow" id="modalEyebrow">Academic Research</span>
+      <h3 class="section-title" id="modalTitle" style="font-size: 1.7rem; margin-bottom: 14px;"></h3>
+      <div id="modalBody" style="color: var(--ink-secondary); font-size: 0.96rem; line-height: 1.7;"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Dynamic footer year
+      const yearSpan = document.getElementById('yearSpan');
+      if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+
+      // 2. Scroll Progress & Sticky Header
+      const header = document.getElementById('siteHeader');
+      const scrollProgress = document.getElementById('scrollProgress');
+
+      function updateScrollUI() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+        scrollProgress.style.width = progress + '%';
+        if (scrollTop > 20) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      }
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      // 3. Active Nav Link on Scroll
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+              });
+            }
+          });
+        },
+        { rootMargin: '-40% 0px -50% 0px' }
+      );
+
+      sections.forEach((sec) => sectionObserver.observe(sec));
+
+      // 4. Mobile Navigation Toggle
+      const mobileToggle = document.getElementById('mobileToggle');
+      const navLinksList = document.getElementById('navLinks');
+
+      mobileToggle.addEventListener('click', () => {
+        const isOpen = navLinksList.classList.toggle('mobile-open');
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          navLinksList.classList.remove('mobile-open');
+          mobileToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // 5. Scroll Reveal Animation
+      const revealEls = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      // 6. Grounding Pause (4-4 Breathing Guide)
+      const breathToggle = document.getElementById('breathToggle');
+      const breathCue = document.getElementById('breathCue');
+      const sanctuaryCard = document.getElementById('sanctuaryCard');
+      let breathInterval = null;
+      let isBreathing = false;
+
+      breathToggle.addEventListener('click', () => {
+        isBreathing = !isBreathing;
+        if (isBreathing) {
+          sanctuaryCard.classList.add('breathing');
+          breathToggle.textContent = 'Pause';
+          let inhaling = true;
+          breathCue.textContent = 'Breathe in… (4s)';
+          breathInterval = setInterval(() => {
+            inhaling = !inhaling;
+            breathCue.textContent = inhaling ? 'Breathe in… (4s)' : 'Breathe out… (4s)';
+          }, 4000);
+        } else {
+          sanctuaryCard.classList.remove('breathing');
+          breathToggle.textContent = 'Start';
+          breathCue.textContent = '4-4 Calm Breathing';
+          clearInterval(breathInterval);
+        }
+      });
+
+      // 7. Competency Category Filter
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const competencyCards = document.querySelectorAll('.competency-card');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+
+          competencyCards.forEach((card) => {
+            const matches = filter === 'all' || card.dataset.category === filter;
+            card.classList.toggle('hidden', !matches);
+          });
+        });
+      });
+
+      // 8. Research Detail Modal
+      const researchData = {
+        adolescent: {
+          eyebrow: 'Academic Project & Research',
+          title: 'Adolescent Mental Health and Emotional Wellbeing',
+          body: `
+            <p style="margin-bottom: 14px;">
+              This project explored key adolescent concerns including <strong>stress, anxiety, peer relationships, and self-esteem</strong>, examining how surrounding support systems shape emotional development.
+            </p>
+            <ul style="display: grid; gap: 10px; padding-left: 18px; list-style: disc; margin-bottom: 18px;">
+              <li>Reviewed the roles of family dynamics, school environment, and supportive communication in fostering psychological wellbeing.</li>
+              <li>Examined emotional support pathways and early identification of psychosocial concerns in young learners.</li>
+              <li>Highlighted practical coping strategies and factors contributing to long-term emotional resilience.</li>
+            </ul>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <span class="research-tag">Stress &amp; Anxiety</span>
+              <span class="research-tag">Peer Relationships</span>
+              <span class="research-tag">Self-Esteem</span>
+              <span class="research-tag">School Environment</span>
+              <span class="research-tag">Coping Strategies</span>
+            </div>
+          `
+        },
+        academic: {
+          eyebrow: 'Academic Project & Research',
+          title: 'Psychological Wellbeing and Academic Stress Among Students',
+          body: `
+            <p style="margin-bottom: 14px;">
+              This study explored the connections between <strong>academic pressure, perceived stress, emotional wellbeing, and student performance</strong> within educational environments.
+            </p>
+            <ul style="display: grid; gap: 10px; padding-left: 18px; list-style: disc; margin-bottom: 18px;">
+              <li>Investigated factors influencing healthy coping mechanisms, intrinsic motivation, and academic adjustment.</li>
+              <li>Applied psychological research concepts directly to lived student experiences.</li>
+              <li>Focused on translating findings into compassionate, student-centred support in school and college settings.</li>
+            </ul>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <span class="research-tag">Academic Pressure</span>
+              <span class="research-tag">Motivation</span>
+              <span class="research-tag">Academic Adjustment</span>
+              <span class="research-tag">Student-Centred Support</span>
+            </div>
+          `
+        }
+      };
+
+      const modal = document.getElementById('researchModal');
+      const modalEyebrow = document.getElementById('modalEyebrow');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+      const modalClose = document.getElementById('modalClose');
+
+      function openResearchModal(key) {
+        const item = researchData[key];
+        if (!item) return;
+        modalEyebrow.textContent = item.eyebrow;
+        modalTitle.textContent = item.title;
+        modalBody.innerHTML = item.body;
+        modal.classList.add('open');
+        modalClose.focus();
+      }
+
+      function closeResearchModal() {
+        modal.classList.remove('open');
+      }
+
+      document.querySelectorAll('.research-detail-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openResearchModal(btn.dataset.project));
+      });
+
+      modalClose.addEventListener('click', closeResearchModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeResearchModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) {
+          closeResearchModal();
+        }
+      });
+
+      // 9. Toast & Copy-to-Clipboard
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2600);
+      }
+
+      document.querySelectorAll('.copy-btn[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const text = btn.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast('Copied: ' + text);
+          } catch {
+            showToast('Select and copy: ' + text);
+          }
+        });
+      });
+
+      // 10. Mailto Form Builder
+      const inquiryForm = document.getElementById('inquiryForm');
+      inquiryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('senderName').value.trim();
+        const org = document.getElementById('senderOrg').value.trim();
+        const subject = document.getElementById('inquirySubject').value.trim();
+        const message = document.getElementById('inquiryMessage').value.trim();
+
+        const fullSubject = org ? `${subject} — ${name} (${org})` : `${subject} — ${name}`;
+        const fullBody = `Hello Lalitha,\n\n${message}\n\nBest regards,\n${name}${org ? '\n' + org : ''}`;
+
+        const mailtoUrl = `mailto:lalithavaishnavi.r@gmail.com?subject=${encodeURIComponent(fullSubject)}&body=${encodeURIComponent(fullBody)}`;
+        window.location.href = mailtoUrl;
+        showToast('Opening your email client…');
+      });
+
+      // 11. Print CV Button
+      document.getElementById('printBtn').addEventListener('click', () => {
+        window.print();
+      });
+    })();
+  </script>
+</body>
+</html>
